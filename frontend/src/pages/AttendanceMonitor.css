@@ -1,0 +1,110 @@
+.monitor-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.summary-card {
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-card.present {
+  background: #dcfce7;
+}
+
+.summary-card.absent {
+  background: #fef2f2;
+}
+
+.summary-card.leave {
+  background: #fef3c7;
+}
+
+.summary-card.sick {
+  background: #e0e7ff;
+}
+
+.summary-value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.present .summary-value { color: #16a34a; }
+.absent .summary-value { color: #dc2626; }
+.leave .summary-value { color: #d97706; }
+.sick .summary-value { color: #4f46e5; }
+
+.summary-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.attendance-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.detail-value {
+  font-weight: 500;
+}
+
+.photos-section h4 {
+  margin: 0 0 12px;
+}
+
+.photos-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.detail-photo {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  transition: transform 0.15s;
+}
+
+.detail-photo:hover {
+  transform: scale(1.05);
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+*.log
+backend/uploads/
+frontend/.vite/
+.data/
+*.sqlite
+*.github
+*.vscode
+.env.example
+.editorconfig
+*.docs

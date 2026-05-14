@@ -1,0 +1,52 @@
+version: "3.9"
+
+# Note: This project now uses local SQL Server.
+# Docker Compose is optional - only needed if you want containerized services.
+
+services:
+  # Optional: SQL Server container (if you don't have local SQL Server)
+  # Uncomment to use:
+  # mssql:
+  #   image: mcr.microsoft.com/mssql/server:2022-latest
+  #   container_name: employee-monitoring-mssql
+  #   restart: unless-stopped
+  #   environment:
+  #     ACCEPT_EULA: Y
+  #     SA_PASSWORD: YourStrong@Passw0rd
+  #     MSSQL_PID: Developer
+  #   ports:
+  #     - "1433:1433"
+  #   volumes:
+  #     - mssql_data:/var/opt/mssql
+
+  # Backend service (optional - for production deployment)
+  backend:
+    build: ./backend
+    container_name: employee-monitoring-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=host.docker.internal
+      - DB_PORT=1433
+      - DB_NAME=employee_monitoring
+      - DB_USER=sa
+      - DB_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - ./backend/uploads:/app/uploads
+    # depends_on:
+    #   - mssql
+
+  # Frontend service (optional - for production deployment)
+  frontend:
+    build: ./frontend
+    container_name: employee-monitoring-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+# volumes:
+#   mssql_data:

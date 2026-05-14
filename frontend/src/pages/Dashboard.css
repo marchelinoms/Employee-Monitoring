@@ -1,0 +1,163 @@
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dashboard-header {
+  margin-bottom: 32px;
+}
+
+.dashboard-header h1 {
+  margin: 0 0 8px;
+  font-size: 1.8rem;
+}
+
+.date-text {
+  color: var(--muted);
+  margin: 0;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.attendance-card {
+  grid-column: span 1;
+}
+
+.loading-placeholder {
+  color: var(--muted);
+  text-align: center;
+  padding: 20px;
+}
+
+.attendance-status {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  width: fit-content;
+}
+
+.status-present {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.status-absent {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.attendance-times {
+  display: flex;
+  gap: 32px;
+}
+
+.time-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.time-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.time-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.time-value.working {
+  color: var(--accent);
+}
+
+.work-location {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.no-attendance {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.no-attendance-text {
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.quick-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #f9fafb;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.action-btn:hover {
+  background: #f3f4f6;
+}
+
+.action-icon {
+  font-size: 1.2rem;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-item {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.profile-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.profile-label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.profile-value {
+  font-weight: 500;
+}
+
+.profile-empty {
+  color: var(--muted);
+  text-align: center;
+}

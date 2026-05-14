@@ -1,0 +1,32 @@
+export const appConfig = () => ({
+  app: {
+    name: 'employee-monitoring-backend',
+    port: Number(process.env.PORT ?? 3000),
+    nodeEnv: process.env.NODE_ENV ?? 'development',
+  },
+  database: {
+    type: process.env.DB_TYPE ?? (process.env.NODE_ENV === 'development' ? 'sqljs' : 'mssql'),
+    host: process.env.DB_HOST ?? 'localhost',
+    port: Number(process.env.DB_PORT ?? 1433),
+    name: process.env.DB_NAME ?? 'employee_monitoring',
+    user: process.env.DB_USER ?? 'sa',
+    password: process.env.DB_PASSWORD ?? 'change_me',
+    file: process.env.DB_FILE ?? '.data/employee-monitoring.sqlite',
+  },
+  seed: {
+    enabled: process.env.SEED_ON_BOOT ?? 'true',
+    adminEmail: process.env.SEED_ADMIN_EMAIL ?? 'admin@local.test',
+    adminPassword: process.env.SEED_ADMIN_PASSWORD ?? 'Admin123!',
+    employeeEmail: process.env.SEED_EMPLOYEE_EMAIL ?? 'employee@local.test',
+    employeePassword: process.env.SEED_EMPLOYEE_PASSWORD ?? 'Employee123!',
+    employeeCode: process.env.SEED_EMPLOYEE_CODE ?? 'EMP-001',
+    employeeFirstName: process.env.SEED_EMPLOYEE_FIRST_NAME ?? 'John',
+    employeeLastName: process.env.SEED_EMPLOYEE_LAST_NAME ?? 'Doe',
+    employeePhoneNumber: process.env.SEED_EMPLOYEE_PHONE_NUMBER ?? '+62-811-0000-0001',
+    employeeJoinDate: process.env.SEED_EMPLOYEE_JOIN_DATE ?? '2025-01-02',
+    employeePosition: process.env.SEED_EMPLOYEE_POSITION ?? 'Software Engineer',
+    departmentCode: process.env.SEED_DEPARTMENT_CODE ?? 'ENG',
+    departmentName: process.env.SEED_DEPARTMENT_NAME ?? 'Engineering',
+    departmentDescription: process.env.SEED_DEPARTMENT_DESCRIPTION ?? 'Default seeded department for local development',
+  },
+});

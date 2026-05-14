@@ -1,0 +1,10 @@
+.departments-page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
